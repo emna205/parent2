@@ -1,0 +1,10 @@
+<nav class="navbar">
+  <a routerLink="/account" routerLinkActive="active">Mon compte</a>
+  <a routerLink="/children" routerLinkActive="active">Enfants</a>
+  <a routerLink="/attendances" routerLinkActive="active">Présences</a>
+  <a routerLink="/activities" routerLinkActive="active">Activités</a>
+  <a routerLink="/payments" routerLinkActive="active">Paiements</a>
+  <button class="btn btn-danger" (click)="logout()">Déconnexion</button>
+</nav>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,47 @@
+<div class="attendance-container">
+  <h2>Présences</h2>
+
+  <div class="calendar-controls card">
+    <select [(ngModel)]="anneeSelectionnee" (change)="updateCalendars()">
+      <option *ngFor="let y of annees">{{ y }}</option>
+    </select>
+    <select [(ngModel)]="moisSelectionne" (change)="updateCalendars()">
+      <option *ngFor="let m of mois" [value]="m.value">{{ m.name }}</option>
+    </select>
+    <button class="btn btn-primary" (click)="updateCalendars()">Mettre à jour</button>
+  </div>
+
+  <div *ngFor="let enfant of enfants" class="child-calendar card">
+    <h3 [ngClass]="enfant.paye ? 'paid-month' : 'unpaid-month'">
+      Calendrier de {{ enfant.prenom }} {{ enfant.nom }}
+      ({{ mois[moisSelectionne].name }} {{ anneeSelectionnee }})
+    </h3>
+    <div class="payment-calendar">
+      <table>
+        <thead>
+          <tr>
+            <th>Lun</th><th>Mar</th><th>Mer</th><th>Jeu</th>
+            <th>Ven</th><th>Sam</th><th>Dim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let week of getCalendarDays(enfant.id)">
+            <td *ngFor="let day of week"
+                [ngClass]="{
+                  'present': day.present,
+                  'absent': !day.present && day.day !== 0 && day.isSessionDay,
+                  'no-session': day.day !== 0 && !day.isSessionDay
+                }">
+              {{ day.day !== 0 ? day.day : '' }}
+              <span *ngIf="day.day !== 0 && day.isSessionDay" class="session-time">
+                {{ day.present ? 'Présent' : 'Absent' }}<br>
+                9:30 - 11:30
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calendar-session">Séances d'étude : Dimanches seulement (9:30 - 11:30)</p>
+  </div>
+</div>

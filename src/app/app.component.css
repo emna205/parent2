@@ -3,18 +3,41 @@ main {
   position: relative;
   min-height: 100vh;
   background: linear-gradient(to bottom right, #142f57, #071d34);
+  padding: 20px;
 }
 
 nav {
   padding: 10px 20px;
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: #142f57;
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.back-arrow {
+nav button {
+  color: #bbdefb;
+  text-decoration: none;
+  margin: 0 0 10px 0;
+  padding: 5px 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+nav button:hover {
+  color: #90caf9;
+}
+
+nav button:active {
+  color: #01579b;
+  background-color: #0d47a1;
+}
+
+.back-arrow, nav button {
   font-size: 18px;
   color: #bbdefb;
   cursor: pointer;
@@ -25,17 +48,12 @@ nav {
   display: inline-block;
 }
 
-.back-arrow:hover {
+.back-arrow:hover, nav button:hover {
   background-color: #1a237e;
   color: #fff;
 }
 
-nav a {
-  color: #bbdefb;
-  text-decoration: none;
-  margin: 0 10px;
-}
-
-nav a:hover {
-  color: #90caf9;
+.back-arrow:active {
+  color: #01579b;
+  background-color: #0d47a1;
 }

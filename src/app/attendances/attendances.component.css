@@ -1,0 +1,79 @@
+.attendance-container {
+  width: 100%;
+  height: auto;
+  padding: 20px;
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-controls select {
+  padding: 5px;
+  border: 1px solid #c5cae9;
+  border-radius: 4px;
+}
+
+.btn-primary {
+  background-color: #1a237e;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.card {
+  background-color: #e8eaf6;
+  border: 1px solid #c5cae9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.present {
+  background-color: #d4edda; /* Vert clair pour présence */
+}
+
+.absent {
+  background-color: #f8d7da; /* Rouge clair pour absence */
+}
+
+.no-session {
+  background-color: #f5f5f5; /* Gris clair pour jours sans séance */
+}
+
+.single-session {
+  font-weight: bold;
+}
+
+.paid-month {
+  color: green;
+}
+
+.unpaid-month {
+  color: red;
+}
+
+.payment-calendar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payment-calendar th, .payment-calendar td {
+  border: 1px solid #c5cae9;
+  padding: 8px;
+  text-align: center;
+}
+
+.session-time {
+  font-size: 0.8em;
+  color: #303f9f;
+}

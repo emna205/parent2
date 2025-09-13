@@ -1,0 +1,30 @@
+<div class="container">
+  <h2>Mes enfants</h2>
+
+  <div class="btn-group">
+    <button
+      *ngFor="let child of children"
+      (click)="selectChild(child)"
+      class="btn btn-primary m-2"
+    >
+      {{ child.prenom }} {{ child.nom }}
+    </button>
+  </div>
+
+  <div *ngIf="selectedChild" class="card mt-3 p-3">
+    <img
+      [src]="selectedChild.photo"
+      alt="photo enfant"
+      class="child-photo"
+      width="120"
+    />
+    <p><strong>Nom :</strong> {{ selectedChild.nom }}</p>
+    <p><strong>Prénom :</strong> {{ selectedChild.prenom }}</p>
+    <p><strong>Âge :</strong> {{ selectedChild.age }} ans</p>
+    <p><strong>Niveau :</strong> {{ selectedChild.niveau }}</p>
+    <p>
+      <strong>Certificats :</strong>
+      {{ selectedChild.certificats.join(', ') }}
+    </p>
+  </div>
+</div>

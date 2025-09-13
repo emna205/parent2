@@ -1,0 +1,11 @@
+<div class="container">
+  <h2>Activités</h2>
+
+  <div *ngFor="let a of activities" class="card p-3 mt-3">
+    <h4>{{ a.titre }}</h4>
+    <p><strong>Date :</strong> {{ a.date }}</p>
+    <button (click)="reserve(a)" class="btn btn-success">
+      Réserver une place
+    </button>
+  </div>
+</div>

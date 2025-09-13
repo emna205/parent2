@@ -1,47 +1,48 @@
 <nav class="navbar" style="background-color: #1a237e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0, 0, 50, 0.2); margin-bottom: 30px;">
-<a class="btn-retour" [routerLink]="['/']" routerLinkActive="active">
-  <span>&#x2190;</span> Retourner
-</a>
+  <a class="btn-retour" [routerLink]="['/']" routerLinkActive="active">
+    <span>&#x2190;</span> Retourner
+  </a>
   <div style="display: flex; gap: 20px;">
     <a style="color: #bbdefb; text-decoration: none; font-size: 16px; padding: 8px 15px; border-radius: 4px;" [routerLink]="['/']">Accueil</a>
-    <a style="color: #bbdefb; text-decoration: none; font-size: 16px; padding: 8px 15px; border-radius: 4px;" [routerLink]="['/account']">Mon Compte</a>
+    <a style="color: #bbdefb; text-decoration: none; font-size: 16px; padding: 8px 15px; border-radius: 4px;" [routerLink]="['/profil-parent']">Mon Compte</a>
     <button style="background-color: #d32f2f; color: #ffffff; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 14px;" (click)="logout()">Déconnexion</button>
   </div>
 </nav>
+
 <div class="account-container">
   <h2>Mon compte</h2>
 
   <div class="parent-info card">
     <h3>Informations personnelles</h3>
-    <p><strong>Nom :</strong> {{ parent.lastName }}</p>
-    <p><strong>Prénom :</strong> {{ parent.firstName }}</p>
+    <p><strong>Nom :</strong> {{ parent.nom }}</p>
+    <p><strong>Prénom :</strong> {{ parent.prenom }}</p>
     <p><strong>Email :</strong> {{ parent.email }}</p>
-    <p><strong>Téléphone :</strong> {{ parent.phoneNumber }}</p>
+    <p><strong>Téléphone :</strong> {{ parent.telephone }}</p>
   </div>
 
   <div class="children-list card">
     <h3>Mes enfants</h3>
     <ul>
-      <li *ngFor="let child of children" class="child-item">
-        <span>{{ child.firstName }} {{ child.lastName }}</span>
-        <a class="btn light-blue-btn" [routerLink]="['/child', child.id]">Voir profil</a>
+      <li *ngFor="let enfant of enfants" class="child-item">
+        <span>{{ enfant.prenom }} {{ enfant.nom }}</span>
+        <a class="btn light-blue-btn" [routerLink]="['/child', enfant.id]">Voir profil</a>
       </li>
     </ul>
   </div>
 
   <div class="card">
-    <select [(ngModel)]="selectedYear" (change)="updateCalendars()">
-      <option *ngFor="let y of years">{{y}}</option>
+    <select [(ngModel)]="anneeSelectionnee" (change)="updateCalendars()">
+      <option *ngFor="let y of annees">{{ y }}</option>
     </select>
-    <select [(ngModel)]="selectedMonth" (change)="updateCalendars()">
-      <option *ngFor="let m of months" [ngValue]="m.value">{{m.name}}</option>
+    <select [(ngModel)]="moisSelectionne" (change)="updateCalendars()">
+      <option *ngFor="let m of mois" [value]="m.value">{{ m.name }}</option>
     </select>
   </div>
 
-  <div *ngFor="let child of children" class="child-calendar card">
-    <h3 [ngClass]="child.paid ? 'paid-month' : 'unpaid-month'">
-      Calendrier de {{ child.firstName }} {{ child.lastName }}
-      ({{ months[selectedMonth].name }} {{ selectedYear }})
+  <div *ngFor="let enfant of enfants" class="child-calendar card">
+    <h3 [ngClass]="enfant.paye ? 'paid-month' : 'unpaid-month'">
+      Calendrier de {{ enfant.prenom }} {{ enfant.nom }}
+      ({{ mois[moisSelectionne].name }} {{ anneeSelectionnee }})
     </h3>
     <div class="payment-calendar">
       <table>
@@ -52,12 +53,11 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let week of getCalendarDays(child.id)">
+          <tr *ngFor="let week of getCalendarDays(enfant.id)">
             <td *ngFor="let day of week"
                 [ngClass]="{
                   'present': day.present,
-                  'absent': !day.present && day.day !== 0,
-                  'single-session': day.singleSession
+                  'absent': !day.present && day.day !== 0
                 }">
               {{ day.day !== 0 ? day.day : '' }}
             </td>
@@ -67,6 +67,7 @@
     </div>
   </div>
 </div>
+
 <style>
 a:first-child {
   position: relative;
@@ -74,10 +75,6 @@ a:first-child {
 a:first-child:hover,
 a:first-child.active {
   background-color: #ffffff;
-}
-a:first-child:hover span,
-a:first-child.active span {
-  color: #ffffff;
 }
 a:first-child {
   transition: background-color 0.3s ease;

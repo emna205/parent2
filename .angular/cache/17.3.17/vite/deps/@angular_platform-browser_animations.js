@@ -10,8 +10,7 @@ import {
 import {
   BrowserModule,
   DomRendererFactory2
-} from "./chunk-YSPTTWBN.js";
-import "./chunk-H4XFGP3N.js";
+} from "./chunk-XQC5PYM5.js";
 import {
   DOCUMENT
 } from "./chunk-ZQGI3ZYG.js";
