@@ -13,13 +13,14 @@
     <main [@routeAnimations]="prepareRoute(outlet)">
       <router-outlet #outlet="outlet"></router-outlet>
       <!-- Contenu dynamique basé sur les routes -->
-      <div *ngIf="currentRoute === '/parent-profile'">
+       <!--  <div *ngIf="currentRoute === '/parent-profile'">
         <h2>Profil Parent</h2>
         <p>Nom : Dupont</p>
         <p>Prénom : Jean</p>
         <p>Email : jean.dupont&#64;example.com</p>
         <p>Téléphone : 0600000000</p>
       </div>
+   
       <div *ngIf="currentRoute === '/children'">
         <h2>Enfants</h2>
         <p>Marie Dupont <a href="#">Voir profil</a></p>
@@ -58,6 +59,7 @@
           <tr><td style="background-color: red;">8</td><td style="background-color: red;">9</td><td></td><td></td><td></td><td></td><td></td></tr>
         </table>
       </div>
+     
       <div *ngIf="currentRoute === '/activities'">
         <h2>Activités</h2>
         <h3>Événements</h3>
@@ -71,6 +73,7 @@
           <li>Match de basketball - 30/09/2025</li>
         </ul>
       </div>
+       -->
     </main>
   </div>
 </div>

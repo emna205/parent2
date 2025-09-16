@@ -7,7 +7,7 @@ export const routes: Routes = [
       import('./account/account.component').then((m) => m.AccountComponent),
   },
   {
-    path: 'enfants',
+    path: 'children',
     loadComponent: () =>
       import('./children/children.component').then((m) => m.ChildrenComponent),
   },
@@ -17,12 +17,12 @@ export const routes: Routes = [
       import('./payments/payments.component').then((m) => m.PaymentsComponent),
   },
   {
-    path: 'presences',
+    path: 'présences',
     loadComponent: () =>
       import('./attendances/attendances.component').then((m) => m.AttendancesComponent),
   },
   {
-    path: 'activites',
+    path: 'activities',
     loadComponent: () =>
       import('./activities/activities.component').then((m) => m.ActivitiesComponent),
   },
